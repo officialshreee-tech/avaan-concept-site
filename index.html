@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Aaradhya Avaan, Tardeo. Concept demo by Modak AI</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<main id="stage" data-stage="load">
+
+  <div id="world" aria-hidden="true">
+    <div id="heroWrap"><canvas id="hero" width="1920" height="1080"></canvas></div>
+    <video id="vIntro" class="layer" muted playsinline preload="auto" src="media/intro.mp4"></video>
+    <video id="vReveal" class="layer" muted playsinline preload="auto" src="media/reveal.mp4"></video>
+    <img id="cutaway" class="layer" src="media/cutaway.jpg" alt="">
+    <video id="vFlyin" class="layer" muted playsinline preload="auto" src="media/flyin.mp4"></video>
+    <video class="layer vInt" data-theme="warm" muted playsinline preload="auto" src="media/rooms-warm.mp4"></video>
+    <video class="layer vInt" data-theme="noir" muted playsinline preload="metadata" src="media/rooms-noir.mp4"></video>
+    <video class="layer vInt" data-theme="coast" muted playsinline preload="metadata" src="media/rooms-coast.mp4"></video>
+    <div id="veil"></div>
+    <svg id="ov" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"></svg>
+  </div>
+  <div id="shade" aria-hidden="true"></div>
+  <div id="labels" aria-hidden="true"></div>
+
+  <header id="top">
+    <a id="brand" href="#" title="Back to the towers">
+      <span class="name">Aaradhya Avaan</span>
+      <span class="place">Tardeo, Mumbai</span>
+    </a>
+    <nav id="crumbs" aria-label="Where you are"></nav>
+    <span id="maker">by Modak AI</span>
+  </header>
+
+  <p id="hint" role="status" aria-live="polite"></p>
+
+  <section id="intro">
+    <h1>Possession 2030.<br>Walk in today.</h1>
+    <p>Two towers above Tardeo. Choose a level, open the home and walk through it.</p>
+    <button id="skip" type="button">Skip the opening</button>
+  </section>
+
+  <div id="load"><span id="loadBar"></span><span id="loadTxt">Loading the towers</span></div>
+
+  <div id="pick" aria-hidden="true">
+    <span id="pickNum">28</span>
+    <span id="pickRule"></span>
+  </div>
+  <aside id="floorCard" aria-live="polite"></aside>
+
+  <div id="levelCtl">
+    <label for="lvl">Level</label>
+    <button type="button" id="lvlDown" aria-label="One level down">−</button>
+    <input id="lvl" type="number" min="1" max="61" value="28" inputmode="numeric">
+    <button type="button" id="lvlUp" aria-label="One level up">+</button>
+    <button type="button" id="lvlOpen">Open this level</button>
+    <span id="dragTip">Drag to turn the towers</span>
+  </div>
+
+  <div id="roomName"></div>
+  <aside id="homeCard"></aside>
+  <aside id="panel"></aside>
+
+  <footer id="concept">Concept demo by Modak AI. Not an official Shreepati or MICL website. Layout traced from the published 28th-floor plan, MahaRERA P51900048675. Tower model, interiors, finishes and views are imagined. Map data © OpenStreetMap contributors.</footer>
+</main>
+<script src="data.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
