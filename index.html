@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Aaradhya Avaan, Tardeo. Concept demo by Modak AI</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317122a'/%3E%3Cpath d='M8 26V10l6-4v20zM18 26V6l6 4v16z' fill='%23ffc98a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -19,6 +20,9 @@
     <video class="layer vInt" data-theme="warm" muted playsinline preload="auto"></video>
     <video class="layer vInt" data-theme="noir" muted playsinline preload="metadata"></video>
     <video class="layer vInt" data-theme="coast" muted playsinline preload="metadata"></video>
+    <img id="stillA" class="layer still" alt="">
+    <img id="stillB" class="layer still" alt="">
+    <canvas id="look" class="layer"></canvas>
     <div id="veil"></div>
     <svg id="ov" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"></svg>
   </div>
@@ -60,6 +64,8 @@
   </div>
 
   <div id="roomName"></div>
+  <svg id="mini" viewBox="0 0 270 200" role="group" aria-label="Where you are on the 28th-floor plan"></svg>
+  <button id="next" type="button"></button>
   <aside id="homeCard"></aside>
   <aside id="panel"></aside>
 

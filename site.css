@@ -14,11 +14,19 @@ button{cursor:pointer;border:0;background:none}
 #stage{position:fixed;inset:0;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
 #world,#heroWrap,.layer,#hero,#ov,#veil,#shade,#labels{position:absolute;inset:0;width:100%;height:100%}
 #hero,.layer{object-fit:cover;display:block}
+#world{isolation:isolate;z-index:0}
+#look{z-index:3}
+#veil{z-index:4}
+#ov{z-index:5}
 .layer{opacity:0;transition:opacity .55s ease;pointer-events:none}
 .layer.on{opacity:1}
-#heroWrap{opacity:0;transition:opacity .6s ease,transform .9s cubic-bezier(.6,0,.9,.4),filter .9s ease;will-change:transform}
+#heroWrap{opacity:0;transition:opacity .6s ease,transform .8s cubic-bezier(.6,0,.9,.4);will-change:transform}
+.layer.still{transition:opacity .13s linear}
+.layer.still.on{transition:opacity .38s ease}
+.soft .layer.still{transition:opacity .42s ease}
+#look{transition:opacity .22s ease}
 #heroWrap.on{opacity:1}
-#heroWrap.dive{transform:scale(3.1);filter:blur(5px) brightness(1.15)}
+#heroWrap.dive{transform:scale(2.5)}
 #veil{background:#0e0b1c;opacity:0;transition:opacity .32s ease;pointer-events:none}
 #veil.on{opacity:1}
 #ov{pointer-events:none}
@@ -123,12 +131,30 @@ aside h3{margin-top:15px;font-size:14px;font-weight:600;color:var(--slate)}
 #roomName.on{opacity:1}
 #roomName b{display:block;font-variation-settings:var(--wide);font-weight:720;font-size:clamp(34px,4.6vw,84px);letter-spacing:-.025em;line-height:1;text-shadow:0 2px 26px rgba(10,8,20,.55)}
 #roomName span{display:block;margin-top:6px;font-size:clamp(14px,1.4vw,22px);color:#ffe0bd;text-shadow:0 1px 8px rgba(10,8,20,.7)}
+#mini{position:absolute;left:var(--pad);top:calc(var(--pad)*.8 + 74px);width:clamp(190px,17vw,270px);height:auto;border-radius:16px;background:var(--glass);border:1px solid var(--line);opacity:0;pointer-events:none;transition:opacity .4s}
+#mini.on{opacity:1;pointer-events:auto}
+#mini .mr{fill:rgba(246,240,230,.07);stroke:rgba(246,240,230,.42);stroke-width:1;vector-effect:non-scaling-stroke}
+#mini .cone{fill:rgba(255,201,138,.46)}
+#mini .spot{cursor:pointer}
+#mini .hit{fill:transparent}
+#mini .dot{fill:#f6f0e6;transition:fill .2s}
+#mini .spot:hover .dot,#mini .spot.on .dot{fill:var(--amber)}
+#next{position:absolute;left:50%;bottom:calc(var(--pad) + 46px);transform:translateX(-50%);display:flex;align-items:baseline;gap:8px;padding:13px 24px;border-radius:999px;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);font-size:16px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .4s,background .2s}
+#next.on{opacity:1;pointer-events:auto}
+#next:hover{background:rgba(23,18,42,.88)}
+#next span{color:var(--slate)}
+#next b{font-variation-settings:"wdth" 110;font-weight:680;color:var(--amber)}
+.lite #next{background:rgba(23,18,42,.9);backdrop-filter:none;-webkit-backdrop-filter:none}
+.lite #mini{background:rgba(23,18,42,.8);width:150px;top:58px}
+.tall #mini{display:none}
+.tall #next{left:auto;right:var(--pad);transform:none;bottom:calc(var(--pad) + 338px);padding:10px 16px;font-size:14px}
 #arrows{position:absolute;left:var(--pad);bottom:calc(var(--pad) + 46px);display:none}
 
 #concept{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(var(--pad)*.55);font-size:11.5px;line-height:1.35;color:rgba(246,240,230,.74);text-shadow:0 1px 4px rgba(8,8,16,.9);pointer-events:none}
 
 [data-stage=tower] #stage,[data-stage=tower]{cursor:grab}
-#stage[data-stage=tower].drag{cursor:grabbing}
+#stage[data-stage=rooms]{cursor:grab}
+#stage[data-stage=tower].drag,#stage[data-stage=rooms].drag{cursor:grabbing}
 #stage[data-stage=tower].hot,#stage[data-stage=home].hot{cursor:pointer}
 
 @media (max-width:760px){
@@ -151,7 +177,7 @@ aside h3{margin-top:15px;font-size:14px;font-weight:600;color:var(--slate)}
 /* phones: no live blur behind panels, no blurred dive. Both are costly on a phone GPU */
 .lite #crumbs,.lite #hint,.lite #skip,.lite #floorCard,.lite #levelCtl,.lite #roomTip,.lite #homeCard,.lite #panel{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(23,18,42,.9)}
 .lite #heroWrap{transition:opacity .5s ease,transform .7s cubic-bezier(.6,0,.9,.4)}
-.lite #heroWrap.dive{transform:scale(2.4);filter:none}
+.lite #heroWrap.dive{transform:scale(2.2)}
 .lite #ov .band{filter:none;stroke-width:2.5}
 .lite .rooms button img{transition:none}
 
@@ -199,3 +225,5 @@ aside h3{margin-top:15px;font-size:14px;font-weight:600;color:var(--slate)}
   #intro h1{font-size:38px}
   #concept{font-size:8.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;bottom:8px}
 }
+/* in a room on a phone the hint sits left of the Continue button, clear of the room name */
+.tall[data-stage=rooms] #hint{top:auto;bottom:calc(var(--pad) + 338px);left:var(--pad);transform:none;padding:10px 14px;font-size:13px;font-variation-settings:"wdth" 100}
