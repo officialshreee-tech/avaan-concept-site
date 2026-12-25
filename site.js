@@ -4,7 +4,7 @@
   const D = window.AVAAN;
   // three sets of media: wide for computers, a separately framed upright set for phones, a lighter wide set for phones held sideways.
   // Clips play while the camera moves; the moment it rests, a high-resolution still of the same frame fades in over them.
-  const lite = matchMedia("(pointer: coarse)").matches || Math.min(screen.width, screen.height) < 700, tall = lite && innerWidth / innerHeight < .66;
+  const lite = matchMedia("(pointer: coarse)").matches || Math.min(screen.width, screen.height) < 700, isTall = () => (lite && innerWidth / innerHeight < .66) || (innerWidth <= 760 && innerWidth / innerHeight < .9), tall = isTall();
   const V = tall ? D.up : D.wide, DIR = tall ? "media/p/" : lite ? "media/w/" : "media/l/", SHARP = tall ? "media/p/sharp/" : "media/l/sharp/";
   const PW = tall ? 1080 : 1920, PH = tall ? 1920 : 1080, step = lite && !tall ? 2 : 1, HN = tall ? V.hero.vp.length : lite ? 46 : V.hero.vp.length, HMID = Math.round(V.hero.mid / step), hvp = (i) => V.hero.vp[i * step];
   const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
@@ -205,7 +205,8 @@
     p.querySelectorAll(".rooms button").forEach((b) => b.onclick = () => goTo(+b.dataset.i)); p.querySelectorAll(".styles button").forEach((b) => b.onclick = () => setTheme(b.dataset.t)); $("#backHome").onclick = () => { if (!S.busy) toHome(); };
   }
   addEventListener("keydown", (e) => { if (e.target.matches("input")) { if (e.key === "Enter" && S.stage === "tower") openLevel(setLvl(+lvl.value)); return; } if (S.stage === "rooms") { if (e.key === "ArrowRight") goTo(S.stop + 1); if (e.key === "ArrowLeft") goTo(S.stop - 1); } if (S.stage === "tower") { if (e.key === "ArrowRight") { hero.goal = Math.min(HN - 1, hero.goal + 4); } if (e.key === "ArrowLeft") { hero.goal = Math.max(0, hero.goal - 4); } if (e.key === "ArrowUp") { setLvl(+lvl.value + 1); e.preventDefault(); } if (e.key === "ArrowDown") { setLvl(+lvl.value - 1); e.preventDefault(); } } if (e.key === "Escape") { if (S.stage === "rooms" && !S.busy) toHome(); else if (S.stage === "home") toTower(); } });
-  addEventListener("resize", () => { if (lite && (innerWidth / innerHeight < .66) !== tall) return location.reload(); if (S.hot) markLevel(S.hot); hotRoom(null); });
+  let turn = 0;
+  addEventListener("resize", () => { if (isTall() !== tall) { clearTimeout(turn); turn = setTimeout(() => { if (isTall() !== tall) location.reload(); }, 250); return; } if (S.hot) markLevel(S.hot); hotRoom(null); });
   $("#brand").onclick = (e) => { e.preventDefault(); if (!S.busy && hero.ready && S.stage !== "load" && S.stage !== "intro") toTower(); };
 
   // =====================================================================  0  opening
