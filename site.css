@@ -226,4 +226,8 @@ aside h3{margin-top:15px;font-size:14px;font-weight:600;color:var(--slate)}
   #concept{font-size:8.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;bottom:8px}
 }
 /* in a room on a phone the hint sits left of the Continue button, clear of the room name */
-.tall[data-stage=rooms] #hint{top:auto;bottom:calc(var(--pad) + 338px);left:var(--pad);transform:none;padding:10px 14px;font-size:13px;font-variation-settings:"wdth" 100}
+#stage.tall[data-stage=rooms] #hint{top:auto;bottom:calc(var(--pad) + 338px);left:var(--pad);transform:none;padding:10px 14px;font-size:13px;font-variation-settings:"wdth" 100}
+/* keep the tower crowns clear: the first hint sits with the level control */
+#stage[data-stage=tower] #hint{top:auto;bottom:calc(var(--pad) + 112px);left:var(--pad);transform:none}
+#stage.tall[data-stage=tower] #hint{left:50%;transform:translateX(-50%);bottom:calc(var(--pad) + 116px)}
+@media (max-height:480px){#stage[data-stage=tower] #hint{bottom:92px}}

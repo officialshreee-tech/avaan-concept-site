@@ -30,8 +30,8 @@
   stage.classList.toggle("lite", lite); stage.classList.toggle("tall", tall); ov.setAttribute("viewBox", `0 0 ${PW} ${PH}`);
   const src = (v, name) => { if (!v.dataset.set) { v.dataset.set = 1; v.src = DIR + name; if (v.load) v.load(); } };   // media is fetched only when a stage is about to need it
   const srcCut = () => { if (!cut.dataset.set) { cut.dataset.set = 1; cut.src = SHARP + "cut.webp"; } };
-  const hasWalk = () => !D.walks || D.walks[tall ? "up" : "wide"].includes(S.theme);
-  const srcRooms = (id) => hasWalk() && src(vInt[id], `rooms-${id}.mp4`);
+  const hasWalk = (id = S.theme) => !D.walks || D.walks[tall ? "up" : "wide"].includes(id);
+  const srcRooms = (id) => hasWalk(id) && src(vInt[id], `rooms-${id}.mp4`);
   src(vIntro, "intro.mp4");
   const show = (e, on = true) => e.classList.toggle("on", on);
   const only = (...keep) => { for (const e of [heroWrap, vIntro, vReveal, cut, vFly, ...Object.values(vInt)]) show(e, keep.includes(e)); };
