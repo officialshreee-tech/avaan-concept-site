@@ -11,7 +11,7 @@ button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:6px}
 
-#stage{position:fixed;inset:0;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+#stage{position:fixed;inset:0;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
 #world,#heroWrap,.layer,#hero,#ov,#veil,#shade,#labels{position:absolute;inset:0;width:100%;height:100%}
 #hero,.layer{object-fit:cover;display:block}
 .layer{opacity:0;transition:opacity .55s ease;pointer-events:none}
@@ -146,4 +146,56 @@ aside h3{margin-top:15px;font-size:14px;font-weight:600;color:var(--slate)}
 @media (prefers-reduced-motion:reduce){
   #heroWrap,.layer,#veil{transition-duration:.01s}
   #heroWrap.dive{transform:none;filter:none}
+}
+
+/* phones: no live blur behind panels, no blurred dive. Both are costly on a phone GPU */
+.lite #crumbs,.lite #hint,.lite #skip,.lite #floorCard,.lite #levelCtl,.lite #roomTip,.lite #homeCard,.lite #panel{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(23,18,42,.9)}
+.lite #heroWrap{transition:opacity .5s ease,transform .7s cubic-bezier(.6,0,.9,.4)}
+.lite #heroWrap.dive{transform:scale(2.4);filter:none}
+.lite #ov .band{filter:none;stroke-width:2.5}
+.lite .rooms button img{transition:none}
+
+/* phone held upright: short bottom sheets so the picture stays in view */
+.tall #homeCard,.tall #panel{padding:16px 16px 14px;border-radius:20px;max-height:none}
+.tall aside h2{font-size:22px}
+.tall aside .lead{margin-top:3px;font-size:14.5px}
+.tall #homeCard dl{margin-top:10px;font-size:14px;gap:4px 14px}
+.tall #homeCard dl > :nth-child(n+7){display:none}
+.tall #homeCard .cta{margin-top:12px}
+.tall #homeCard .note{margin-top:8px}
+.tall #panel h3{margin-top:10px;font-size:13px}
+.tall #panel .rooms{display:flex;overflow-x:auto;gap:6px;margin:8px -16px 0;padding:0 16px;scrollbar-width:none}
+.tall #panel .rooms::-webkit-scrollbar{display:none}
+.tall #panel .rooms button{flex:0 0 29%}
+.tall #panel .styles{grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px}
+.tall #panel .styles button{flex-direction:column;align-items:flex-start;gap:6px;padding:8px 9px}
+.tall #panel .styles small,.tall #panel .ghost{display:none}
+.tall #panel .styles b{font-size:13px}
+.tall #roomName b{font-size:40px}
+.tall #hint{bottom:auto;top:118px;font-size:15px;padding:9px 18px}
+.tall #levelCtl{left:50%;transform:translateX(-50%);white-space:nowrap}
+.tall #pickNum{font-size:58px}
+/* phone held sideways */
+@media (max-height:480px){
+  #top{padding-top:10px}
+  #hint{top:52px;font-size:14px;padding:7px 16px}
+  #homeCard,#panel{width:292px;padding:14px 14px 12px;border-radius:18px;top:calc(50% + 22px);max-height:calc(100vh - 78px)}
+  aside h2{font-size:20px}
+  aside .lead{font-size:13.5px;margin-top:2px}
+  aside dl{margin-top:8px;font-size:12.5px;gap:3px 12px}
+  aside dl > :nth-child(n+9){display:none}
+  aside .note,#panel .styles small,#dragTip{display:none}
+  aside h3{margin-top:8px;font-size:12.5px}
+  .cta{height:38px;margin-top:10px;font-size:14.5px}
+  .ghost{height:32px;margin-top:8px;font-size:13px}
+  .styles{grid-template-columns:1fr 1fr 1fr;gap:5px}
+  .styles button{flex-direction:column;align-items:flex-start;gap:5px;padding:6px 8px}
+  .styles b{font-size:12px}
+  #levelCtl{bottom:34px;padding:6px}
+  #roomName{bottom:36px}
+  #roomName b{font-size:34px}
+  #roomName span{font-size:13px;margin-top:3px}
+  #intro{bottom:44px}
+  #intro h1{font-size:38px}
+  #concept{font-size:8.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;bottom:8px}
 }
