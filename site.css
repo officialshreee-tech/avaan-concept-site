@@ -197,6 +197,8 @@ aside h3{margin-top:15px;font-size:14px;font-weight:600;color:var(--slate)}
 .tall #panel .styles button{flex-direction:column;align-items:flex-start;gap:6px;padding:8px 9px}
 .tall #panel .styles small,.tall #panel .ghost{display:none}
 .tall #panel .styles b{font-size:13px}
+.tall[data-stage="rooms"] #shade{background:linear-gradient(to bottom,rgba(14,10,28,.62),rgba(14,10,28,.4) 17%,rgba(14,10,28,0) 31%),linear-gradient(to top,rgba(14,10,28,.72),rgba(14,10,28,0) 30%)}
+.tall #roomName span{color:#fff1de;font-weight:560;text-shadow:0 0 3px rgba(10,8,20,.7),0 1px 10px rgba(10,8,20,.85)}
 .tall #roomName b{font-size:40px}
 .tall #hint{bottom:auto;top:118px;font-size:15px;padding:9px 18px}
 .tall #levelCtl{left:50%;transform:translateX(-50%);white-space:nowrap}
