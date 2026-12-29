@@ -32,7 +32,7 @@
   const srcCut = () => { if (!cut.dataset.set) { cut.dataset.set = 1; cut.src = SHARP + "cut.webp"; } };
   const hasWalk = (id = S.theme) => !D.walks || D.walks[tall ? "up" : "wide"].includes(id);
   const srcRooms = (id) => hasWalk(id) && src(vInt[id], `rooms-${id}.mp4`);
-  src(vIntro, "intro.mp4");
+  vIntro.poster = DIR + "intro-first.webp"; src(vIntro, "intro.mp4");   // the first frame shows at once, the film starts over it
   const show = (e, on = true) => e.classList.toggle("on", on);
   const only = (...keep) => { for (const e of [heroWrap, vIntro, vReveal, cut, vFly, ...Object.values(vInt)]) show(e, keep.includes(e)); };
   // ---- the sharp still for a resting camera. Two layers, so one still can dissolve into the next
@@ -67,7 +67,7 @@
     S.hot = h; const pick = $("#pick"), card = $("#floorCard");
     if (!h || S.stage !== "tower") { band.setAttribute("d", ""); show(pick, false); show(card, false); stage.classList.remove("hot"); return; }
     const P = hulls[h.k][h.lv]; band.setAttribute("d", path(P)); const xs = P.map((p) => p[0]), ys = P.map((p) => p[1]); const cy = (Math.min(...ys) + Math.max(...ys)) / 2; const L = toWin([Math.min(...xs), cy]), R = toWin([Math.max(...xs), cy]);
-    if (h.k === "a") { const [kind, area] = about(h.lv); $("#pickNum").textContent = h.lv; pick.style.transform = `translate(${L[0] - 12}px,${L[1]}px) translate(-100%,-50%)`; show(pick, true); card.innerHTML = `<h2>Level ${h.lv}, Oceano</h2><p>Residence 01, ${kind}<br>${area}<br>Arabian Sea and Queen's Necklace views</p><p class="go">Click to open this level</p>`; stage.classList.add("hot"); $("#lvl").value = h.lv; }
+    if (h.k === "a") { const [kind, area] = about(h.lv); $("#pickNum").textContent = h.lv; pick.style.transform = `translate(${Math.max(L[0] - 12, pick.offsetWidth + 14)}px,${L[1]}px) translate(-100%,-50%)`; show(pick, true); card.innerHTML = `<h2>Level ${h.lv}, Oceano</h2><p>Residence 01, ${kind}<br>${area}<br>Arabian Sea and Queen's Necklace views</p><p class="go">Click to open this level</p>`; stage.classList.add("hot"); $("#lvl").value = h.lv; }
     else { show(pick, false); card.innerHTML = `<h2>Serano tower</h2><p>Not part of this concept demo. Choose a level on Oceano, the tower beside it.</p>`; stage.classList.remove("hot"); }
     const cw = 320, x = R[0] + 22 + cw > innerWidth - 12 ? L[0] - cw - 22 : R[0] + 22; card.style.transform = `translate(${Math.max(12, x)}px,${Math.max(110, Math.min(innerHeight - 150, R[1]))}px) translateY(-50%)`; show(card, true);
   }
@@ -202,16 +202,19 @@
       <h3>See the rooms</h3><div class="rooms">${stops.map((s, i) => `<button type="button" data-i="${i}" ${i === S.stop ? 'aria-current="true"' : ""}><img src="media/thumbs/${S.theme}-${i}.jpg" alt=""><span>${s.name}</span></button>`).join("")}</div>
       <h3>Try a different interior</h3><div class="styles">${th.map((t) => `<button type="button" data-t="${t.id}" aria-pressed="${t.id === S.theme}"><span class="sw">${t.sw.map((c) => `<i style="background:${c}"></i>`).join("")}</span><span><b>${t.name}</b><small>${t.desc}</small></span></button>`).join("")}</div>
       <button class="ghost" type="button" id="backHome">Back to the floor plan</button>`;
+    const cur = p.querySelector(".rooms [aria-current]"); if (cur) cur.parentElement.scrollLeft = cur.offsetLeft - 70;
     p.querySelectorAll(".rooms button").forEach((b) => b.onclick = () => goTo(+b.dataset.i)); p.querySelectorAll(".styles button").forEach((b) => b.onclick = () => setTheme(b.dataset.t)); $("#backHome").onclick = () => { if (!S.busy) toHome(); };
   }
   addEventListener("keydown", (e) => { if (e.target.matches("input")) { if (e.key === "Enter" && S.stage === "tower") openLevel(setLvl(+lvl.value)); return; } if (S.stage === "rooms") { if (e.key === "ArrowRight") goTo(S.stop + 1); if (e.key === "ArrowLeft") goTo(S.stop - 1); } if (S.stage === "tower") { if (e.key === "ArrowRight") { hero.goal = Math.min(HN - 1, hero.goal + 4); } if (e.key === "ArrowLeft") { hero.goal = Math.max(0, hero.goal - 4); } if (e.key === "ArrowUp") { setLvl(+lvl.value + 1); e.preventDefault(); } if (e.key === "ArrowDown") { setLvl(+lvl.value - 1); e.preventDefault(); } } if (e.key === "Escape") { if (S.stage === "rooms" && !S.busy) toHome(); else if (S.stage === "home") toTower(); } });
+  // share the page: the phone's own share sheet, or a copied link
+  $("#share").onclick = async () => { const url = "https://avaan-concept-site.vercel.app/", title = "Possession 2030. Walk in today."; if (navigator.share) { try { await navigator.share({ title, text: "Pick a floor and walk through this Mumbai home before it's built. A concept by Modak AI.", url }); } catch (e) { } return; } let ok = true; try { await navigator.clipboard.writeText(url); } catch (e) { ok = false; } const h = $("#hint"), was = h.textContent, on = h.classList.contains("on"), msg = ok ? "Link copied" : "Copy the link from the address bar"; hint(msg); setTimeout(() => { if (h.textContent === msg) hint(on ? was : ""); }, 1800); };
   let turn = 0;
   addEventListener("resize", () => { if (isTall() !== tall) { clearTimeout(turn); turn = setTimeout(() => { if (isTall() !== tall) location.reload(); }, 250); return; } if (S.hot) markLevel(S.hot); hotRoom(null); });
   $("#brand").onclick = (e) => { e.preventDefault(); if (!S.busy && hero.ready && S.stage !== "load" && S.stage !== "intro") toTower(); };
 
   // =====================================================================  0  opening
   async function start() {
-    setStage("load"); show($("#load"), true); requestAnimationFrame(heroLoop);
+    setStage("load"); show(vIntro, true); show($("#load"), true); requestAnimationFrame(heroLoop);
     let skipped = calm; $("#skip").onclick = () => { skipped = true; vIntro.pause(); vIntro.dispatchEvent(new Event("ended")); };
     await Promise.race([new Promise((r) => vIntro.readyState >= 4 ? r() : vIntro.addEventListener("canplaythrough", r, { once: true })), wait(7000)]);
     setStage("intro"); show(vIntro, true); fetchStill(`hero-${String(HMID * step).padStart(3, "0")}.webp`); const ready = loadHero();

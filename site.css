@@ -39,7 +39,11 @@ button{cursor:pointer;border:0;background:none}
 #brand{justify-self:start;color:inherit;text-decoration:none;display:grid;gap:2px}
 #brand .name{font-variation-settings:var(--wide);font-weight:700;font-size:clamp(20px,1.9vw,30px);letter-spacing:-.02em;line-height:1}
 #brand .place{font-size:clamp(12px,.95vw,15px);color:var(--slate)}
-#maker{justify-self:end;font-variation-settings:"wdth" 112;font-weight:640;font-size:clamp(12px,1vw,15px);padding-top:4px;text-shadow:0 1px 6px rgba(8,8,16,.8)}
+#who{justify-self:end;display:flex;align-items:center;gap:10px;margin-top:-4px}
+#share{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--glass);border:1px solid var(--line)}
+#share:hover{background:rgba(23,18,42,.9)}
+#maker{color:inherit;text-decoration:none;white-space:nowrap;font-variation-settings:"wdth" 112;font-weight:640;font-size:clamp(12px,1vw,15px);padding:9px 0;text-shadow:0 1px 6px rgba(8,8,16,.8)}
+#maker:hover{text-decoration:underline;text-underline-offset:4px}
 #crumbs{display:flex;gap:6px;align-items:center;padding:5px;border-radius:999px;background:var(--glass);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border:1px solid var(--line);opacity:0;transition:opacity .4s}
 #crumbs.on{opacity:1}
 #crumbs button{padding:7px 14px;border-radius:999px;font-size:14px;font-weight:560;color:var(--slate);white-space:nowrap}
@@ -157,7 +161,7 @@ aside h3{margin-top:15px;font-size:14px;font-weight:600;color:var(--slate)}
 #stage[data-stage=tower].drag,#stage[data-stage=rooms].drag{cursor:grabbing}
 #stage[data-stage=tower].hot,#stage[data-stage=home].hot{cursor:pointer}
 
-@media (max-width:760px){
+@media (max-width:760px) and (min-height:481px){
   #top{grid-template-columns:1fr auto}
   #crumbs{grid-column:1/-1;justify-self:start;order:3;overflow:auto;max-width:100%}
   #hint{top:auto;bottom:calc(var(--pad) + 120px)}
@@ -200,9 +204,12 @@ aside h3{margin-top:15px;font-size:14px;font-weight:600;color:var(--slate)}
 .tall[data-stage="rooms"] #shade{background:linear-gradient(to bottom,rgba(14,10,28,.62),rgba(14,10,28,.4) 17%,rgba(14,10,28,0) 31%),linear-gradient(to top,rgba(14,10,28,.72),rgba(14,10,28,0) 30%)}
 .tall #roomName span{color:#fff1de;font-weight:560;text-shadow:0 0 3px rgba(10,8,20,.7),0 1px 10px rgba(10,8,20,.85)}
 .tall #roomName b{font-size:40px}
+.tall #load{bottom:calc(var(--pad) + 54px)}
 .tall #hint{bottom:auto;top:118px;font-size:15px;padding:9px 18px}
 .tall #levelCtl{left:50%;transform:translateX(-50%);white-space:nowrap}
-.tall #pickNum{font-size:58px}
+.tall #pick{gap:8px}
+.tall #pickNum{font-size:clamp(44px,13.4vw,58px)}
+.tall #pickRule{width:clamp(12px,4vw,24px)}
 /* phone held sideways */
 @media (max-height:480px){
   #top{padding-top:10px}
@@ -235,3 +242,21 @@ aside h3{margin-top:15px;font-size:14px;font-weight:600;color:var(--slate)}
 @media (max-height:480px){#stage[data-stage=tower] #hint{bottom:92px}}
 /* narrow window that is not upright enough for the phone shots: no room for the small plan beside the room name */
 @media (max-width:760px) and (min-height:481px){#mini{display:none}}
+/* phones held sideways: one swipeable row of rooms, so the panel always fits */
+@media (max-height:480px){
+  #panel .rooms{display:flex;overflow-x:auto;scrollbar-width:none;margin:7px -14px 0;padding:0 14px}
+  #panel .rooms::-webkit-scrollbar{display:none}
+  #panel .rooms button{flex:0 0 84px}
+  #panel .rooms button span{white-space:nowrap}
+  #panel .ghost{display:none}
+}
+@media (max-width:760px) and (max-height:480px){
+  #homeCard,#panel{width:262px}
+  #floorCard{display:none}
+  #crumbs button{padding:6px 11px;font-size:13px}
+  #brand .name{font-size:18px}
+  .lite #mini{width:118px}
+  #roomName b{font-size:28px}
+  #next{left:auto;right:calc(var(--pad) + 274px);transform:none;padding:10px 16px;font-size:14px}
+  #stage[data-stage=rooms] #hint{left:auto;right:calc(var(--pad) + 274px);transform:none}
+}
